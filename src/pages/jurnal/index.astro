@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { sortDesc, isLive, formatDateID } from '../../lib/journal.js';
+
+const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV));
+---
+<Base title="Jurnal — PPAI" description="Catatan praktis memakai AI untuk usaha kecil Indonesia.">
+  <section class="page">
+    <h1>Jurnal</h1>
+    <p class="lede">Catatan praktis tentang AI di kerjaan nyata. Tanpa teori berlebih.</p>
+
+    {posts.length === 0 && (
+      <p class="empty">Artikel pertama sedang disiapkan.</p>
+    )}
+
+    <ul class="list">
+      {posts.map((p) => (
+        <li>
+          <a class="card" href={`/jurnal/${p.id}`}>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <span class="card__meta">
+              <time datetime={p.data.pubDate.toISOString()}>{formatDateID(p.data.pubDate)}</time>
+              {p.data.draft && <span class="card__draft">draf</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page h1 { margin-block-end: var(--space-md); }
+  .lede { margin-block-end: var(--space-2xl); }
+  .empty { color: var(--color-muted); font-style: italic; }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+  @media (min-width: 60rem) {
+    .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    height: 100%;
+    background: var(--color-paper-2);
+    border-radius: var(--radius-card);
+    padding: var(--space-lg);
+    text-decoration: none;
+    min-width: 0;
+    transition: background var(--dur-short) var(--ease-out);
+  }
+  .card:hover { background: var(--color-paper-3); }
+  .card h2 { font-size: var(--text-lg); color: var(--color-ink); }
+  .card p { font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
+  .card__meta {
+    margin-block-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .card__draft {
+    color: var(--color-accent);
+    border: var(--rule-fine) solid color-mix(in oklch, var(--color-accent) 45%, transparent);
+    border-radius: var(--radius-pill);
+    padding: 0.1rem 0.5rem;
+  }
+</style>

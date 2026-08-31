@@ -1,17 +1,120 @@
 ---
-import '../styles/base.css';
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { sortDesc, isLive } from '../lib/journal.js';
+
+const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV)).slice(0, 2);
 ---
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>PPAI — Pijar Pintar AI</title>
-    <meta name="description" content="Content hub & jurnal PPAI — AI yang masuk ke kerjaan harian, bukan jargon." />
-  </head>
-  <body>
-    <main>
-      <h1>PPAI</h1>
-      <p>Build more. Work less. Stay human.</p>
-    </main>
-  </body>
-</html>
+<Base>
+  <section class="hero page">
+    <h1>AI yang masuk kerjaan, bukan jargon.</h1>
+    <p class="lede">PPAI membantu usaha kecil dan tim kecil Indonesia memakai AI untuk pekerjaan nyata — mulai dari satu tugas, tanpa drama.</p>
+    <a class="hero__cta" href="/jurnal">Baca jurnal</a>
+  </section>
+
+  <section class="bento page" aria-label="Peta situs">
+    <article class="cell span-2x2">
+      <h2>Jurnal</h2>
+      <p>Catatan praktis tentang memakai AI di usaha kecil: operasional, sistem kerja, menulis prompt.</p>
+      {posts.map((p) => (
+        <a class="cell__link" href={`/jurnal/${p.id}`}>{p.data.title} →</a>
+      ))}
+    </article>
+
+    <article class="cell span-2x1">
+      <h2>Layanan</h2>
+      <p>Pendampingan AI untuk usaha Anda: audit proses, setup sistem, latihan tim. <a href="/kontak">Bicara dulu, gratis →</a></p>
+    </article>
+
+    <article class="cell span-1x2">
+      <h2>PromptAura</h2>
+      <p>Aplikasi kami untuk menyimpan dan menata prompt — gratis dipakai.</p>
+      <a class="cell__link" href="https://prompt-aura.ppai.web.id" rel="noopener">Buka app →</a>
+    </article>
+
+    <article class="cell">
+      <h2>KIRIM</h2>
+      <p>Bagikan HTML dari AI lewat tautan, ketahui siapa membuka.</p>
+      <a class="cell__link" href="https://kirim.ppai.web.id" rel="noopener">Coba →</a>
+    </article>
+
+    <article class="cell">
+      <h2>Instagram</h2>
+      <p>Materi singkat tiap minggu.</p>
+      <a class="cell__link" href="https://www.instagram.com/pijarpintarai" rel="noopener">@pijarpintarai →</a>
+    </article>
+
+    <article class="cell">
+      <h2>Tentang</h2>
+      <p>Siapa kami dan kenapa ini ada.</p>
+      <a class="cell__link" href="/tentang">Baca →</a>
+    </article>
+
+    <article class="cell">
+      <h2>Kontak</h2>
+      <p>Ada usaha atau tim yang mau dibantu?</p>
+      <a class="cell__link" href="/kontak">Hubungi →</a>
+    </article>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block-end: var(--space-xl); }
+  .hero h1 { max-width: 16ch; margin-block-end: var(--space-lg); }
+  .hero__cta {
+    display: inline-block;
+    margin-block-start: var(--space-lg);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+    border: var(--rule-fine) solid var(--color-rule-2);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.125rem;
+    white-space: nowrap;
+    transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .hero__cta:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    padding-block-start: 0;
+  }
+  .cell {
+    background: var(--color-paper-2);
+    border-radius: var(--radius-card);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+  }
+  .cell h2 {
+    font-size: var(--text-lg);
+  }
+  .cell p {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    max-width: none;
+  }
+  .cell a { color: var(--color-neutral); }
+  .cell a:hover { color: var(--color-accent); }
+  .cell__link {
+    font-size: var(--text-sm);
+    text-decoration: none;
+    margin-block-start: auto;
+    white-space: nowrap;
+  }
+  .cell.span-2x2 { grid-column: span 2; background: var(--color-paper-3); }
+  .cell.span-2x1 { grid-column: span 2; }
+  .cell.span-1x2 { grid-row: span 2; }
+
+  @media (min-width: 60rem) {
+    .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cell.span-2x2 { grid-column: span 2; grid-row: span 2; }
+    .cell.span-2x1 { grid-column: span 2; }
+    .cell.span-1x2 { grid-row: span 2; }
+  }
+</style>

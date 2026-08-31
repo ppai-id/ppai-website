@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Tentang — PPAI" description="PPAI (Pijar Pintar AI) — siapa kami, untuk siapa, dan kenapa situs ini ada.">
+  <section class="page">
+    <h1>Tentang</h1>
+    <p class="lede">PPAI — Pijar Pintar AI. Pijar artinya bara; pintar artinya paham. Kami ingin momen itu terjadi di usaha Anda: saat AI akhirnya nyaman dipakai untuk kerja harian.</p>
+
+    <div class="prose">
+      <h2>Untuk siapa ini</h2>
+      <p>Untuk pemilik usaha kecil dan tim kecil di Indonesia yang baru mulai memakai AI. Anda tidak perlu jadi teknis. Anda perlu satu tugas yang jadi lebih ringan minggu ini — sisanya mengikuti.</p>
+
+      <h2>Cara kami bekerja</h2>
+      <p>Kami menulis dari praktik, bukan dari brosur. Setiap artikel di jurnal lahir dari pekerjaan nyata: mengatur operasional, merapikan proses, atau membangun alat sendiri. Kalau belum kami coba, kami tidak menulisnya.</p>
+
+      <h2>Yang kami percaya</h2>
+      <p>AI itu alat, bukan tujuan. Sistem yang sederhana mengalahkan alat yang banyak. Dan keputusan tetap milik manusia — selalu.</p>
+
+      <h2>Founder</h2>
+      <p>PPAI didirikan dan dijalankan oleh Hanif — praktisi yang sejak lama memakai AI untuk kerja nyata: dari operasional konten sampai membangun aplikasi seperti PromptAura dan KIRIM. Situs ini adalah tempat catatannya dikumpulkan.</p>
+
+      <h2>Legal</h2>
+      <p>Pijar Pintar AI. Email: hello@ppai.web.id. Instagram: @pijarpintarai.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page h1 { margin-block-end: var(--space-lg); }
+  .lede { margin-block-end: var(--space-2xl); }
+  .prose {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: var(--measure);
+  }
+  .prose h2 { font-size: var(--text-xl); margin-block-start: var(--space-md); }
+  .prose p { color: var(--color-neutral); }
+</style>

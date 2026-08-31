@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDateID, isLive } from '../../lib/journal.js';
+
+export async function getStaticPaths() {
+  const posts = isLive(await getCollection('jurnal'), import.meta.env.DEV);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={`${post.data.title} — Jurnal PPAI`} description={post.data.description}>
+  <article class="page post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="post__meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDateID(post.data.pubDate)}</time>
+        {post.data.tags.map((t) => <span class="post__tag">#{t}</span>)}
+      </p>
+    </header>
+    <div class="post__body">
+      <Content />
+    </div>
+    <p class="post__back"><a href="/jurnal">← Semua artikel</a></p>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: calc(var(--measure) + var(--space-2xl)); width: 100%; min-width: 0; overflow-wrap: anywhere; }
+  .post h1 { font-size: var(--text-display-s); margin-block-end: var(--space-md); overflow-wrap: anywhere; }
+  .post__body { overflow-wrap: break-word; min-width: 0; }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    margin-block-end: var(--space-2xl);
+  }
+  .post__tag { color: var(--color-accent-2); }
+  .post__body {
+    font-size: var(--text-md);
+    line-height: var(--lh-relaxed);
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .post__body :global(h2) {
+    font-size: var(--text-xl);
+    margin-block-start: var(--space-lg);
+  }
+  .post__body :global(h3) { font-size: var(--text-lg); }
+  .post__body :global(p) { max-width: none; }
+  .post__body :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: var(--text-sm);
+  }
+  .post__back { margin-block-start: var(--space-2xl); }
+  .post__back a { font-size: var(--text-sm); }
+</style>
