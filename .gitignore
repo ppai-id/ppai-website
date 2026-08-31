@@ -1,0 +1,15 @@
+# deps
+node_modules/
+
+# build
+dist/
+.astro/
+
+# env
+.env
+.env.*
+
+# misc
+.DS_Store
+*.log
+.hallmark/qa/
