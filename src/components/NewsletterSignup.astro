@@ -1,0 +1,77 @@
+---
+const { provider = null, action = '#' } = Astro.props;
+// Newsletter slot — render only when a provider is configured.
+// Enable later via env/prop (e.g. Buttondown action URL).
+---
+{provider && (
+<section class="newsletter">
+  <h2 class="newsletter__title">Dapat artikel baru di inbox</h2>
+  <p class="newsletter__desc">Satu email per artikel. Tanpa spam, berhenti kapan saja.</p>
+  <form class="newsletter__form" action={action} method="post" target="_blank">
+    <label class="newsletter__label" for="newsletter-email">Email</label>
+    <input
+      class="newsletter__input"
+      id="newsletter-email"
+      type="email"
+      name="email"
+      required
+      placeholder="nama@email.com"
+      autocomplete="email"
+    />
+    <button class="newsletter__btn" type="submit">Langganan</button>
+  </form>
+</section>
+)}
+
+<style>
+  .newsletter {
+    margin-block-start: var(--space-2xl);
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-xl);
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+  }
+  .newsletter__title {
+    font-size: var(--text-xl);
+  }
+  .newsletter__desc {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .newsletter__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+  .newsletter__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .newsletter__input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    border: var(--rule-fine) solid var(--color-rule-2);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1rem;
+  }
+  .newsletter__input::placeholder { color: var(--color-muted); }
+  .newsletter__btn {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-accent-ink);
+    background: var(--color-accent);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background var(--dur-short) var(--ease-out);
+  }
+  .newsletter__btn:hover { background: var(--color-accent-strong); }
+</style>

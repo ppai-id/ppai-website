@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Cari — PPAI" description="Cari artikel di blog PPAI.">
+  <section class="page">
+    <span class="eyebrow">BLOG</span>
+    <h1>Cari</h1>
+    <p class="lede">Ketik kata kunci — hasil muncul saat Anda mengetik.</p>
+
+    <div id="search" data-placeholder="Cari artikel…"></div>
+
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <script is:inline src="/pagefind/pagefind-ui.js" defer></script>
+    <script is:inline defer>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById('search');
+        if (el && window.PagefindUI) {
+          new window.PagefindUI({
+            element: '#search',
+            showImages: false,
+            translations: {
+              placeholder: 'Cari artikel…',
+              clear_search: 'Bersihkan',
+              load_more: 'Muat lagi',
+              search_label: 'Cari di situs',
+              zero_results: 'Tidak ada hasil untuk “[SEARCH_TERM]”',
+              many_results: '[COUNT] hasil untuk “[SEARCH_TERM]”',
+              one_result: '[COUNT] hasil untuk “[SEARCH_TERM]”',
+              searching: 'Mencari “[SEARCH_TERM]”…',
+            },
+          });
+        }
+      });
+    </script>
+    <noscript><p class="noscript">Pencarian butuh JavaScript. Pakai halaman <a href="/blog/">Blog</a> untuk menelusuri manual.</p></noscript>
+  </section>
+</Base>
+
+<style>
+  .page h1 { margin-block: var(--space-sm) var(--space-md); }
+  .lede { margin-block-end: var(--space-xl); }
+  .noscript { font-size: var(--text-sm); color: var(--color-muted); }
+  :global(#search .pagefind-ui) {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: #D2603C;
+    --pagefind-ui-text: #2A2520;
+    --pagefind-ui-background: #FFFFFF;
+    --pagefind-ui-border: #D9CDB9;
+    --pagefind-ui-tag: #FCF2EC;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+</style>

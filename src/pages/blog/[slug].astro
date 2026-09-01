@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
+import SeriesNav from '../../components/SeriesNav.astro';
+import AuthorBio from '../../components/AuthorBio.astro';
 import { getCollection, render } from 'astro:content';
-import { formatDateID, isLive } from '../../lib/blog.js';
-import { readingTimeID, relatedPosts } from '../../lib/blog.js';
+import { formatDateID, isLive, readingTimeID, relatedPosts, seriesNav } from '../../lib/blog.js';
 
 export async function getStaticPaths() {
   const posts = isLive(await getCollection('blog'), import.meta.env.DEV);
@@ -16,11 +17,14 @@ const allPosts = isLive(await getCollection('blog'), import.meta.env.DEV);
 const rel = relatedPosts(post, allPosts);
 const minutes = readingTimeID(post.body ?? '');
 const canonical = new URL(`/blog/${post.id}/`, Astro.site).href;
+const series = post.data.series ?? null;
+const nav = series ? seriesNav(allPosts, post.id) : null;
 ---
 <Base title={`${post.data.title} — Blog PPAI`} description={post.data.description}>
   <article class="page post">
     <header>
       <span class="eyebrow">{post.data.category}</span>
+      {series && <span class="post__series">Seri {series}{post.data.seriesPart ? ` · bagian ${post.data.seriesPart}` : ''}</span>}
       <h1>{post.data.title}</h1>
       <p class="post__meta">
         <span>{post.data.author}</span>
@@ -41,8 +45,11 @@ const canonical = new URL(`/blog/${post.id}/`, Astro.site).href;
       dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
       author: { '@type': 'Person', name: post.data.author },
       mainEntityOfPage: canonical,
+      ...(series ? { isPartOf: { '@type': 'CreativeWorkSeries', name: series } } : {}),
     })} />
     <link rel="canonical" href={canonical} />
+    {nav && <SeriesNav nav={nav} series={series} />}
+    <AuthorBio name={post.data.author} />
     <RelatedPosts posts={rel} />
     <p class="post__back"><a href="/blog/">← Semua artikel</a></p>
   </article>
@@ -51,6 +58,13 @@ const canonical = new URL(`/blog/${post.id}/`, Astro.site).href;
 <style>
   .post { max-width: calc(var(--measure) + var(--space-2xl)); width: 100%; min-width: 0; overflow-wrap: anywhere; }
   .post h1 { font-size: var(--text-display-s); margin-block: var(--space-sm) var(--space-md); overflow-wrap: anywhere; }
+  .post__series {
+    display: block;
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    color: var(--color-accent-text);
+    margin-block-start: var(--space-sm);
+  }
   .post__body { overflow-wrap: break-word; min-width: 0; }
   .post__meta {
     display: flex;

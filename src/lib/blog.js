@@ -82,3 +82,24 @@ export function relatedPosts(current, all) {
     .slice(0, 3)
     .map(({ p }) => p);
 }
+
+/**
+ * Series navigation: order posts sharing `series` by seriesPart,
+ * return { prev, next, index, total } for the current slug.
+ * Post not in the series → null.
+ */
+export function seriesNav(all, currentSlug) {
+  const current = all.find((x) => x.id === currentSlug);
+  if (!current || typeof current.data.series !== 'string') return null;
+  const inSeries = all
+    .filter((p) => p.data.series === current.data.series)
+    .sort((a, b) => (a.data.seriesPart ?? 0) - (b.data.seriesPart ?? 0));
+  const index = inSeries.findIndex((p) => p.id === currentSlug);
+  if (index === -1) return null;
+  return {
+    prev: index > 0 ? inSeries[index - 1] : undefined,
+    next: index < inSeries.length - 1 ? inSeries[index + 1] : undefined,
+    index,
+    total: inSeries.length,
+  };
+}

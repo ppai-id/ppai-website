@@ -1,0 +1,49 @@
+---
+const { nav, series } = Astro.props;
+---
+{nav && (
+<nav class="series" aria-label={`Navigasi seri ${series}`}>
+  <span class="series__label">Seri: {series} · bagian {nav.index + 1} dari {nav.total}</span>
+  <div class="series__links">
+    {nav.prev ? (
+      <a class="series__link" href={`/blog/${nav.prev.id}/`}>← {nav.prev.data.title}</a>
+    ) : <span />}
+    {nav.next ? (
+      <a class="series__link series__link--next" href={`/blog/${nav.next.id}/`}>{nav.next.data.title} →</a>
+    ) : <span />}
+  </div>
+</nav>
+)}
+
+<style>
+  .series {
+    margin-block-start: var(--space-xl);
+    background: var(--color-accent-soft);
+    border: var(--rule-hair) solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+    border-radius: var(--radius-card);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .series__label {
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-accent-text);
+  }
+  .series__links {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+  .series__link {
+    font-size: var(--text-sm);
+    max-width: 26ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
