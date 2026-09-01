@@ -7,6 +7,7 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
 ---
 <Base>
   <section class="hero page">
+    <span class="eyebrow">AI AT WORK</span>
     <h1>AI yang masuk kerjaan, bukan jargon.</h1>
     <p class="lede">PPAI membantu usaha kecil dan tim kecil Indonesia memakai AI untuk pekerjaan nyata — mulai dari satu tugas, tanpa drama.</p>
     <a class="hero__cta" href="/jurnal">Baca jurnal</a>
@@ -84,12 +85,19 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
   }
   .cell {
     background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
     padding: var(--space-lg);
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
     min-width: 0;
+    transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  .cell:hover {
+    box-shadow: var(--shadow-lift);
+    border-color: var(--color-rule-2);
   }
   .cell h2 {
     font-size: var(--text-lg);
@@ -99,7 +107,7 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
     color: var(--color-muted);
     max-width: none;
   }
-  .cell a { color: var(--color-neutral); }
+  .cell a { color: var(--color-accent-text); }
   .cell a:hover { color: var(--color-accent); }
   .cell__link {
     font-size: var(--text-sm);
@@ -107,7 +115,7 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
     margin-block-start: auto;
     white-space: nowrap;
   }
-  .cell.span-2x2 { grid-column: span 2; background: var(--color-paper-3); }
+  .cell.span-2x2 { grid-column: span 2; }
   .cell.span-2x1 { grid-column: span 2; }
   .cell.span-1x2 { grid-row: span 2; }
 

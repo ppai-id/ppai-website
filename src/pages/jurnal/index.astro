@@ -7,6 +7,7 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
 ---
 <Base title="Jurnal — PPAI" description="Catatan praktis memakai AI untuk usaha kecil Indonesia.">
   <section class="page">
+    <span class="eyebrow">THE SYSTEM</span>
     <h1>Jurnal</h1>
     <p class="lede">Catatan praktis tentang AI di kerjaan nyata. Tanpa teori berlebih.</p>
 
@@ -33,6 +34,7 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
 
 <style>
   .page h1 { margin-block-end: var(--space-md); }
+  .eyebrow { margin-block-end: var(--space-md); }
   .lede { margin-block-end: var(--space-2xl); }
   .empty { color: var(--color-muted); font-style: italic; }
   .list {
@@ -52,13 +54,15 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
     gap: var(--space-sm);
     height: 100%;
     background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
     padding: var(--space-lg);
     text-decoration: none;
     min-width: 0;
-    transition: background var(--dur-short) var(--ease-out);
+    transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
   }
-  .card:hover { background: var(--color-paper-3); }
+  .card:hover { box-shadow: var(--shadow-lift); border-color: var(--color-rule-2); }
   .card h2 { font-size: var(--text-lg); color: var(--color-ink); }
   .card p { font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
   .card__meta {
@@ -72,8 +76,8 @@ const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV
     font-variant-numeric: tabular-nums;
   }
   .card__draft {
-    color: var(--color-accent);
-    border: var(--rule-fine) solid color-mix(in oklch, var(--color-accent) 45%, transparent);
+    color: var(--color-accent-text);
+    border: var(--rule-fine) solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     border-radius: var(--radius-pill);
     padding: 0.1rem 0.5rem;
   }

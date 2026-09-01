@@ -22,11 +22,7 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     />
   </head>
   <body>
@@ -86,17 +82,17 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
         align-items: center;
         gap: var(--space-md);
         padding: 0.5rem 0.875rem;
-        background: color-mix(in oklch, var(--color-paper) 78%, transparent);
+        background: color-mix(in srgb, var(--color-paper-2) 88%, transparent);
         backdrop-filter: blur(14px) saturate(120%);
         border: var(--rule-hair) solid var(--color-rule);
         border-radius: var(--radius-pill);
-        box-shadow: 0 8px 24px -12px oklch(0% 0 0 / 0.35);
+        box-shadow: var(--shadow-nav);
         z-index: 20;
         max-width: calc(100vw - 2 * var(--page-gutter));
       }
       .nav-pill__wordmark {
         font-family: var(--font-label);
-        font-weight: 500;
+        font-weight: 700;
         letter-spacing: var(--tracking-label);
         font-size: var(--text-sm);
         color: var(--color-ink);
@@ -119,7 +115,7 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
         transition: color var(--dur-short) var(--ease-out);
       }
       .nav-pill__link:hover { color: var(--color-ink); }
-      .nav-pill__link.is-active { color: var(--color-accent); }
+      .nav-pill__link.is-active { color: var(--color-accent-text); }
       .nav-pill__cta {
         font-size: var(--text-sm);
         font-weight: 600;
@@ -132,7 +128,7 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
         transition: background var(--dur-short) var(--ease-out);
       }
       .nav-pill__cta:hover {
-        background: color-mix(in oklch, var(--color-accent) 85%, var(--color-ink));
+        background: var(--color-accent-strong);
       }
       .nav-pill__toggle {
         display: none;
@@ -167,10 +163,11 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
           flex-direction: column;
           align-items: stretch;
           gap: var(--space-2xs);
-          background: color-mix(in oklch, var(--color-paper) 92%, transparent);
+          background: color-mix(in srgb, var(--color-paper-2) 96%, transparent);
           backdrop-filter: blur(14px);
           border: var(--rule-hair) solid var(--color-rule);
           border-radius: var(--radius-card);
+          box-shadow: var(--shadow-lift);
           padding: var(--space-sm) var(--space-lg);
           min-width: 12rem;
         }
