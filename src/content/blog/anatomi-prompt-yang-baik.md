@@ -2,7 +2,7 @@
 title: 'Anatomi Prompt yang Baik'
 description: 'Prompt yang baik itu singkat, punya konteks, dan tahu bentuk jawaban yang diinginkan.'
 pubDate: 2026-08-30
-draft: true
+draft: false
 category: 'AI AT WORK'
 author: Hanif
 tags: ['prompt', 'ai-dasar']

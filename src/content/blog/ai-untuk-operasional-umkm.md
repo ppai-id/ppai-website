@@ -2,7 +2,7 @@
 title: 'AI untuk Operasional UMKM, Tanpa Ribet'
 description: 'Mulai dari satu tugas yang berulang setiap minggu. Bukan dari tools-nya.'
 pubDate: 2026-08-20
-draft: true
+draft: false
 category: 'AI AT WORK'
 author: Hanif
 tags: ['ai-dasar', 'umkm']

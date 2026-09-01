@@ -8,7 +8,7 @@ const { posts, title = 'Bacaan lain' } = Astro.props;
   <ul class="related__list">
     {posts.map((p) => (
       <li>
-        <a class="related__card" href={`/jurnal/${p.id}/`}>
+        <a class="related__card" href={`/blog/${p.id}/`}>
           <span class="related__cat">{categorySlug(p.data.category).toUpperCase()}</span>
           <span class="related__head">{p.data.title}</span>
           <span class="related__desc">{p.data.description}</span>

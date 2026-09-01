@@ -3,8 +3,8 @@ import { glob } from 'astro/loaders';
 
 const CATEGORIES = ['AI AT WORK', 'THE SYSTEM', 'TOOL CLARITY'];
 
-const jurnal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/jurnal' }),
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -18,5 +18,5 @@ const jurnal = defineCollection({
   }),
 });
 
-export const collections = { jurnal };
+export const collections = { blog };
 export { CATEGORIES };

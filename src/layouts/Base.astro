@@ -1,9 +1,9 @@
 ---
-const { title = 'PPAI — Pijar Pintar AI', description = 'Content hub & jurnal PPAI — AI yang masuk ke kerjaan harian, bukan jargon.' } = Astro.props;
+const { title = 'PPAI — Pijar Pintar AI', description = 'Content hub & blog PPAI — AI yang masuk ke kerjaan harian, bukan jargon.' } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/', label: 'Beranda' },
-  { href: '/jurnal', label: 'Jurnal' },
+  { href: '/blog', label: 'Blog' },
   { href: '/tentang', label: 'Tentang' },
   { href: '/kontak', label: 'Kontak' },
 ];
@@ -17,7 +17,7 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="alternate" type="application/rss+xml" title="Jurnal PPAI" href="/jurnal/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog PPAI" href="/blog/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

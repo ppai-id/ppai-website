@@ -1,23 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { sortDesc, isLive } from '../lib/journal.js';
+import { sortDesc, isLive } from '../lib/blog.js';
 
-const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV)).slice(0, 2);
+const posts = sortDesc(isLive(await getCollection('blog'), import.meta.env.DEV)).slice(0, 2);
 ---
 <Base>
   <section class="hero page">
     <h1>AI yang masuk kerjaan, bukan jargon.</h1>
     <p class="lede">PPAI membantu usaha kecil dan tim kecil Indonesia memakai AI untuk pekerjaan nyata — mulai dari satu tugas, tanpa drama.</p>
-    <a class="hero__cta" href="/jurnal">Baca jurnal</a>
+    <a class="hero__cta" href="/blog">Baca blog</a>
   </section>
 
   <section class="bento page" aria-label="Peta situs">
     <article class="cell span-2x2">
-      <h2>Jurnal</h2>
+      <h2>Blog</h2>
       <p>Catatan praktis tentang memakai AI di usaha kecil: operasional, sistem kerja, menulis prompt.</p>
       {posts.map((p) => (
-        <a class="cell__link" href={`/jurnal/${p.id}`}>{p.data.title} →</a>
+        <a class="cell__link" href={`/blog/${p.id}`}>{p.data.title} →</a>
       ))}
     </article>
 

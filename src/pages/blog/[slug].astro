@@ -2,22 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import RelatedPosts from '../../components/RelatedPosts.astro';
 import { getCollection, render } from 'astro:content';
-import { formatDateID, isLive } from '../../lib/journal.js';
+import { formatDateID, isLive } from '../../lib/blog.js';
 import { readingTimeID, relatedPosts } from '../../lib/blog.js';
 
 export async function getStaticPaths() {
-  const posts = isLive(await getCollection('jurnal'), import.meta.env.DEV);
+  const posts = isLive(await getCollection('blog'), import.meta.env.DEV);
   return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const allPosts = isLive(await getCollection('jurnal'), import.meta.env.DEV);
+const allPosts = isLive(await getCollection('blog'), import.meta.env.DEV);
 const rel = relatedPosts(post, allPosts);
 const minutes = readingTimeID(post.body ?? '');
-const canonical = new URL(`/jurnal/${post.id}/`, Astro.site).href;
+const canonical = new URL(`/blog/${post.id}/`, Astro.site).href;
 ---
-<Base title={`${post.data.title} — Jurnal PPAI`} description={post.data.description}>
+<Base title={`${post.data.title} — Blog PPAI`} description={post.data.description}>
   <article class="page post">
     <header>
       <span class="eyebrow">{post.data.category}</span>
@@ -44,7 +44,7 @@ const canonical = new URL(`/jurnal/${post.id}/`, Astro.site).href;
     })} />
     <link rel="canonical" href={canonical} />
     <RelatedPosts posts={rel} />
-    <p class="post__back"><a href="/jurnal/">← Semua artikel</a></p>
+    <p class="post__back"><a href="/blog/">← Semua artikel</a></p>
   </article>
 </Base>
 

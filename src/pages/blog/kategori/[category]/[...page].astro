@@ -1,37 +1,39 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Base from '../../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { sortDesc, isLive, formatDateID } from '../../lib/journal.js';
-import { readingTimeID } from '../../lib/blog.js';
+import { sortDesc, isLive, formatDateID } from '../../../../lib/blog.js';
+import { readingTimeID, categorySlug } from '../../../../lib/blog.js';
+import { CATEGORIES } from '../../../../content.config.js';
 
 export async function getStaticPaths({ paginate }) {
-  const posts = sortDesc(isLive(await getCollection('jurnal'), import.meta.env.DEV));
-  return paginate(posts, { pageSize: 6 });
+  const all = isLive(await getCollection('blog'), import.meta.env.DEV);
+  const cats = CATEGORIES.map((label) => ({ label, slug: categorySlug(label) }));
+  return cats.flatMap(({ label, slug }) => {
+    const posts = sortDesc(all.filter((p) => p.data.category === label));
+    return posts.length > 0
+      ? paginate(posts, { params: { category: slug }, props: { label }, pageSize: 6 })
+      : [];
+  });
 }
 
+const { label } = Astro.props;
 const { page } = Astro.props;
 ---
-<Base title={page.url.prev ? `Jurnal — halaman ${page.currentPage} — PPAI` : 'Jurnal — PPAI'} description="Catatan praktis memakai AI untuk usaha kecil Indonesia.">
+<Base title={`${label} — Blog PPAI`} description={`Artikel kategori ${label} — catatan praktis AI untuk usaha kecil.`}>
   <section class="page">
-    <span class="eyebrow">THE SYSTEM</span>
-    <h1>Jurnal</h1>
-    <p class="lede">Catatan praktis tentang AI di kerjaan nyata. Tanpa teori berlebih.</p>
-
-    {page.data.length === 0 && (
-      <p class="empty">Artikel pertama sedang disiapkan.</p>
-    )}
+    <span class="eyebrow">{label}</span>
+    <h1>{label}</h1>
+    <p class="lede"><a href="/blog/">← Semua kategori</a></p>
 
     <ul class="list">
       {page.data.map((p) => (
         <li>
-          <a class="card" href={`/jurnal/${p.id}/`}>
-            <span class="card__cat">{p.data.category}</span>
+          <a class="card" href={`/blog/${p.id}/`}>
             <h2>{p.data.title}</h2>
             <p>{p.data.description}</p>
             <span class="card__meta">
               <time datetime={p.data.pubDate.toISOString()}>{formatDateID(p.data.pubDate)}</time>
               <span>{readingTimeID(p.body ?? '')} menit</span>
-              {p.data.draft && <span class="card__draft">draf</span>}
             </span>
           </a>
         </li>
@@ -47,10 +49,8 @@ const { page } = Astro.props;
 </Base>
 
 <style>
-  .page h1 { margin-block-end: var(--space-md); }
-  .eyebrow { margin-block-end: var(--space-md); }
+  .page h1 { margin-block: var(--space-sm) var(--space-md); }
   .lede { margin-block-end: var(--space-2xl); }
-  .empty { color: var(--color-muted); font-style: italic; }
   .list {
     list-style: none;
     margin: 0;
@@ -77,14 +77,6 @@ const { page } = Astro.props;
     transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
   }
   .card:hover { box-shadow: var(--shadow-lift); border-color: var(--color-rule-2); }
-  .card__cat {
-    font-family: var(--font-label);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-    color: var(--color-accent);
-  }
   .card h2 { font-size: var(--text-lg); color: var(--color-ink); }
   .card p { font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
   .card__meta {
@@ -97,28 +89,18 @@ const { page } = Astro.props;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
   }
-  .card__draft {
-    color: var(--color-accent-text);
-    border: var(--rule-fine) solid color-mix(in srgb, var(--color-accent) 35%, transparent);
-    border-radius: var(--radius-pill);
-    padding: 0.1rem 0.5rem;
-  }
   .pager {
     margin-block-start: var(--space-2xl);
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: var(--space-lg);
   }
-  .pager__link {
-    font-size: var(--text-sm);
-    white-space: nowrap;
-  }
+  .pager__link { font-size: var(--text-sm); white-space: nowrap; }
   .pager__state {
     font-family: var(--font-label);
     font-size: var(--text-xs);
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
-    margin-inline: auto;
   }
-  .pager { justify-content: space-between; }
 </style>
