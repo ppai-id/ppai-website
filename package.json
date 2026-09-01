@@ -11,6 +11,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.19",
     "astro": "^5.18.2"
   },
   "devDependencies": {

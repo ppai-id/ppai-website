@@ -1,0 +1,106 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { sortDesc, isLive, formatDateID } from '../../../../lib/journal.js';
+import { readingTimeID, categorySlug } from '../../../../lib/blog.js';
+import { CATEGORIES } from '../../../../content.config.js';
+
+export async function getStaticPaths({ paginate }) {
+  const all = isLive(await getCollection('jurnal'), import.meta.env.DEV);
+  const cats = CATEGORIES.map((label) => ({ label, slug: categorySlug(label) }));
+  return cats.flatMap(({ label, slug }) => {
+    const posts = sortDesc(all.filter((p) => p.data.category === label));
+    return posts.length > 0
+      ? paginate(posts, { params: { category: slug }, props: { label }, pageSize: 6 })
+      : [];
+  });
+}
+
+const { label } = Astro.props;
+const { page } = Astro.props;
+---
+<Base title={`${label} — Jurnal PPAI`} description={`Artikel kategori ${label} — catatan praktis AI untuk usaha kecil.`}>
+  <section class="page">
+    <span class="eyebrow">{label}</span>
+    <h1>{label}</h1>
+    <p class="lede"><a href="/jurnal/">← Semua kategori</a></p>
+
+    <ul class="list">
+      {page.data.map((p) => (
+        <li>
+          <a class="card" href={`/jurnal/${p.id}/`}>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <span class="card__meta">
+              <time datetime={p.data.pubDate.toISOString()}>{formatDateID(p.data.pubDate)}</time>
+              <span>{readingTimeID(p.body ?? '')} menit</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <nav class="pager" aria-label="Navigasi halaman">
+      {page.url.prev && <a class="pager__link" href={page.url.prev}>← Sebelumnya</a>}
+      <span class="pager__state">{page.currentPage} / {page.lastPage}</span>
+      {page.url.next && <a class="pager__link" href={page.url.next}>Berikutnya →</a>}
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .page h1 { margin-block: var(--space-sm) var(--space-md); }
+  .lede { margin-block-end: var(--space-2xl); }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+  @media (min-width: 60rem) {
+    .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    height: 100%;
+    background: var(--color-paper-2);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-lg);
+    text-decoration: none;
+    min-width: 0;
+    transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  .card:hover { box-shadow: var(--shadow-lift); border-color: var(--color-rule-2); }
+  .card h2 { font-size: var(--text-lg); color: var(--color-ink); }
+  .card p { font-size: var(--text-sm); color: var(--color-muted); max-width: none; }
+  .card__meta {
+    margin-block-start: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pager {
+    margin-block-start: var(--space-2xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+  .pager__link { font-size: var(--text-sm); white-space: nowrap; }
+  .pager__state {
+    font-family: var(--font-label);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

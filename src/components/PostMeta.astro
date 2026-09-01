@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import { readingTimeID } from '../lib/blog.js';
+
+const { post } = Astro.props;
+const minutes = readingTimeID(post.body ?? '');
+---
+<div class="meta">
+  <span class="meta__item">{minutes} menit baca</span>
+</div>

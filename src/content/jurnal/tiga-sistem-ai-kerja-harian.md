@@ -3,6 +3,8 @@ title: 'Tiga Sistem AI untuk Kerja Harian'
 description: 'Kalau alat AI Anda lebih dari lima, kemungkinan Anda butuh sistem, bukan alat baru.'
 pubDate: 2026-08-25
 draft: true
+category: 'THE SYSTEM'
+author: Hanif
 tags: ['sistem', 'produktivitas']
 ---
 
