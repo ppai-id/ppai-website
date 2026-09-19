@@ -11,7 +11,7 @@ html, body {
 
 html {
   background: var(--color-paper);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -20,19 +20,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--lh-normal);
   color: var(--color-ink-2);
-  background:
-    radial-gradient(
-      ellipse 60% 45% at 18% 8%,
-      color-mix(in oklch, var(--color-accent) 13%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 40% at 85% 92%,
-      color-mix(in oklch, var(--color-accent-2) 11%, transparent),
-      transparent 70%
-    ),
-    var(--color-paper);
-  background-attachment: fixed;
+  background: var(--color-paper);
   min-height: 100dvh;
 }
 
@@ -56,13 +44,23 @@ h3 { font-size: var(--text-xl); }
 p { margin: 0; max-width: var(--measure); }
 
 a {
-  color: var(--color-ink);
-  text-decoration-color: color-mix(in oklch, var(--color-accent) 55%, transparent);
+  color: var(--color-accent-text);
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
   text-underline-offset: 0.2em;
 }
 a:hover { color: var(--color-accent); }
 
 img, svg { display: block; max-width: 100%; height: auto; }
+
+/* ── Eyebrow / overline — the ONLY uppercase pattern (brand) ── */
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
+}
 
 /* ── Focus — instant ring, never animated ────────────────────── */
 :focus { outline: none; }
@@ -73,8 +71,8 @@ img, svg { display: block; max-width: 100%; height: auto; }
 }
 
 ::selection {
-  background: color-mix(in oklch, var(--color-accent) 35%, transparent);
-  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  color: var(--color-ink-deep);
 }
 
 /* ── Reduced motion ──────────────────────────────────────────── */

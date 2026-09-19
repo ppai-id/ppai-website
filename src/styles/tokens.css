@@ -1,34 +1,42 @@
 /*
-  Hallmark · macrostructure: Bento Grid · genre: atmospheric · theme: Aurora
+  Hallmark · macrostructure: Bento Grid · genre: editorial-warm (custom, PPAI brand system)
+  theme: PPAI Ember/Sand · paper #FAF8F3 · accent ember #D2603C · display Cormorant + body Plus Jakarta Sans
+  axes: light paper / classical-serif display / warm accent
   nav: N5 floating pill · footer: Ft5 statement · enrichment: none (typography only)
   Bento knobs: tiles=7, spans=irregular, accent=corner-only
   Pre-emit critique: P4 H5 E5 S4 R5 V5
 */
 
 :root {
-  /* ── Aurora palette — dark cool, cyan tilt ─────────────────── */
-  --color-paper:      oklch(11%   0.025 200);
-  --color-paper-2:    oklch(15%   0.028 200);
-  --color-paper-3:    oklch(18%   0.030 200);
-  --color-rule:       oklch(28%   0.022 200);
-  --color-rule-2:     oklch(38%   0.024 200);
-  --color-muted:      oklch(60%   0.018 200);
-  --color-neutral:    oklch(74%   0.014 200);
-  --color-ink-2:      oklch(82%   0.012 200);
-  --color-ink:        oklch(96%   0.010 200);
-  --color-accent:     oklch(72%   0.170 200);   /* cyan */
-  --color-accent-ink: oklch(11%   0.025 200);
-  --color-accent-2:   oklch(64%   0.150 175);   /* teal-green */
-  --color-focus:      oklch(72%   0.170 200);
+  /* ── Sand scale (warm paper & ink) — brand source of truth ── */
+  --color-paper:      #FAF8F3;   /* sand-50 page background */
+  --color-paper-2:    #FFFFFF;   /* raised card */
+  --color-paper-3:    #F4EFE6;   /* sunken */
+  --color-paper-4:    #EAE2D4;   /* inset */
+  --color-rule:       #EAE2D4;   /* sand-200 border-subtle */
+  --color-rule-2:     #D9CDB9;   /* sand-300 border-default */
+  --color-muted:      #7B6E55;   /* sand-600 text-muted */
+  --color-neutral:    #5A4F3D;   /* sand-700 */
+  --color-ink-2:      #3C3428;   /* sand-800 text-body */
+  --color-ink:        #2A2520;   /* sand-900 text-strong */
+  --color-ink-deep:   #1C1813;   /* sand-950 deepest ink */
 
-  /* ── Type ──────────────────────────────────────────────────── */
-  --font-display: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-body:    "Sentient", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif:   "Sentient", ui-serif, Georgia, serif;
-  --font-label:   "Geist Mono", ui-monospace, monospace;
-  --font-mono:    "Geist Mono", ui-monospace, monospace;
+  /* ── Ember scale (primary glow) ──────────────────────────── */
+  --color-accent:     #D2603C;   /* ember-500 brand primary */
+  --color-accent-strong: #B84E2E; /* ember-600 hover */
+  --color-accent-ink: #FFFFFF;   /* text on brand */
+  --color-accent-soft: #FCF2EC;  /* ember-50 brand-soft bg */
+  --color-accent-text: #943E27;  /* ember-700 text-brand */
+  --color-accent-2:   #DE9A33;   /* amber-400 secondary highlight */
+  --color-focus:      #DF7C54;   /* ember-400 border-focus */
 
-  --display-weight: 600;
+  /* ── Type — PPAI pairing ─────────────────────────────────── */
+  --font-display: "Cormorant", "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-body:    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label:   "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono:    ui-monospace, "SF Mono", Menlo, monospace;
+
+  --display-weight: 500;
   --display-style:  normal;
 
   --text-xs:   0.75rem;
@@ -39,20 +47,20 @@
   --text-xl:   1.75rem;
   --text-2xl:  2.25rem;
   --text-3xl:  2.75rem;
-  --text-display:   clamp(3.0rem, 6.0vw + 1.0rem, 5.75rem);
-  --text-display-s: clamp(2rem, 3vw + 1rem, 3.5rem);
+  --text-display:   clamp(2.75rem, 5.0vw + 1.0rem, 5.0rem);
+  --text-display-s: clamp(2rem, 3vw + 1rem, 3.25rem);
 
   --lh-tight:   1.05;
   --lh-snug:    1.18;
   --lh-normal:  1.45;
   --lh-relaxed: 1.6;
 
-  --tracking-display: -0.035em;
-  --tracking-tight:   -0.02em;
+  --tracking-display: -0.02em;
+  --tracking-tight:   -0.01em;
   --tracking-normal:  0;
-  --tracking-label:   0.10em;
+  --tracking-label:   0.13em;
 
-  /* ── Space — 4pt scale ─────────────────────────────────────── */
+  /* ── Space — 4pt scale ───────────────────────────────────── */
   --space-3xs: 0.125rem;
   --space-2xs: 0.25rem;
   --space-xs:  0.5rem;
@@ -67,22 +75,28 @@
   --section-gap: 6.5rem;
   --section-head-gap: 1.5rem;
 
-  /* ── Layout ────────────────────────────────────────────────── */
+  /* ── Layout ──────────────────────────────────────────────── */
   --page-max:    76rem;
   --page-gutter: clamp(1.25rem, 4vw, 3rem);
   --measure:     65ch;
   --rule-hair:   0.5px;
   --rule-fine:   1px;
 
-  /* Atmospheric: elevated cards, pill CTAs */
-  --radius-card: 12px;
+  /* PPAI radius scale */
+  --radius-card: 16px;   /* lg */
   --radius-pill: 999px;
 
-  /* ── Motion ────────────────────────────────────────────────── */
-  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* ── Motion — brand easings ──────────────────────────────── */
+  --ease-out:    cubic-bezier(0.16, 0.84, 0.36, 1);
+  --ease-in:     cubic-bezier(0.5, 0, 0.84, 0.3);
+  --ease-in-out: cubic-bezier(0.32, 0.08, 0.24, 1);
   --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long:  420ms;
+  --dur-short: 200ms;
+  --dur-long:  360ms;
+
+  /* ── Shadow — warm-toned ─────────────────────────────────── */
+  --shadow-card: 0 1px 3px rgba(58,44,30,.08), 0 1px 2px rgba(58,44,30,.04);
+  --shadow-lift: 0 4px 12px rgba(58,44,30,.08), 0 2px 4px rgba(58,44,30,.05);
+  --shadow-nav:  0 12px 28px rgba(58,44,30,.10), 0 4px 10px rgba(58,44,30,.05);
+  --shadow-glow: 0 6px 24px rgba(210,96,60,.22);
 }
