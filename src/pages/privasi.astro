@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Kebijakan Privasi" description="Bagaimana PPAI mengumpulkan, menggunakan, dan melindungi data pribadi kamu.">
+  <article>
+    <h1>Kebijakan Privasi</h1>
+    <p><em>Terakhir diperbarui: 19 September 2026 · Versi teks persetujuan: v1.0-2026-09</em></p>
+
+    <h2>1. Siapa kami</h2>
+    <p>
+      PPAI (Pijar Pintar AI), email <a href="mailto:hello@ppai.web.id">hello@ppai.web.id</a> — pengendali data pribadi
+      untuk situs ppai.web.id, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).
+    </p>
+
+    <h2>2. Data yang kami kumpulkan</h2>
+    <ul>
+      <li><strong>Email kamu</strong> — saat kamu submit form di halaman campaign.</li>
+      <li><strong>Konteks campaign</strong> — halaman mana yang kamu buka dan ambil materinya (slug), waktu kunjung.</li>
+      <li><strong>Potongan hash IP</strong> — versi ter-hash dari alamat IP (tidak bisa dipakai mengidentifikasi kamu langsung), untuk keamanan dan bukti persetujuan.</li>
+      <li><strong>Verifikasi keamanan</strong> — Cloudflare Turnstile memproses sinyal teknis (termasuk IP) untuk membedakan manusia vs bot; tidak untuk iklan. <a href="https://developers.cloudflare.com/turnstile/concepts/privacy/">Privasi Turnstile</a>.</li>
+    </ul>
+
+    <h2>3. Dasar pemrosesan & persetujuan</h2>
+    <p>
+      Kami memproses email kamu berdasarkan persetujuan eksplisit (Pasal 13 UU PDP) yang kamu berikan saat submit
+      form — teks persetujuan yang berlaku saat itu tercatat versinya (saat ini: v1.0-2026-09).
+    </p>
+
+    <h2>4. Untuk apa data dipakai</h2>
+    <ul>
+      <li>Mengirim materi yang kamu minta (lead magnet).</li>
+      <li>Email lanjutan sesekali: satu email berisi satu hal praktis soal AI untuk bisnis — bukan berlangganan harian.</li>
+      <li>Mengukur konten campaign mana yang bermanfaat (statistik agregat per halaman).</li>
+    </ul>
+
+    <h2>5. Berapa lama data disimpan</h2>
+    <p>
+      Selama kamu masih berlangganan. Jika kamu menekan "berhenti berlangganan", email kamu segera dikeluarkan dari
+      daftar kirim dan datanya dihapus paling lambat 30 hari setelahnya.
+    </p>
+
+    <h2>6. Hak kamu</h2>
+    <p>
+      Kamu berhak minta akses, koreksi, atau penghapusan data, dan menarik persetujuan kapan saja — cukup email ke
+      <a href="mailto:hello@ppai.web.id">hello@ppai.web.id</a>, atau klik "berhenti berlangganan" di email manapun.
+    </p>
+
+    <h2>7. Pihak yang membantu kami (prosesor)</h2>
+    <ul>
+      <li><strong>Cloudflare</strong> — hosting, database (D1), penyimpanan file (R2, region data Eropa), anti-bot (Turnstile). Kebijakan: cloudflare.com/privacy</li>
+      <li><strong>Resend</strong> (cadangan: Brevo) — mengirim email. Kebijakan: resend.com/legal/privacy</li>
+      <li><strong>Repliz</strong> — tool otomatisasi komentar/DM Instagram kami; saat kamu berkomentar dengan kata kunci, link halaman dikirim ke DM kamu oleh tool ini secara otomatis.</li>
+    </ul>
+    <p>Data disimpan di infrastruktur Cloudflare dengan lokasi data region Eropa (kompatibel GDPR).</p>
+
+    <h2>8. Cara kerja DM otomatis</h2>
+    <p>
+      Saat kamu memberi komentar dengan kata kunci di Instagram @pijarpintarai, tool Repliz mengirimkan link ke DM
+      kamu secara otomatis. Kami tidak menyimpan data akun Instagram kamu di situs ini. Tidak ingin menerima DM
+      lagi? Berhentilah berkomentar dengan kata kunci — atau blokir akun kami.
+    </p>
+
+    <h2>9. Keamanan</h2>
+    <p>
+      Form dilindungi Turnstile + rate limit; koneksi terenkripsi HTTPS; akses database dibatasi;
+      API key email disimpan sebagai secret terenkripsi di Cloudflare — tidak pernah di kode.
+    </p>
+
+    <h2>10. Perubahan kebijakan</h2>
+    <p>
+      Kalau kebijakan ini berubah, kami perbarui tanggal di atas dan versi teks persetujuan di form.
+      Perubahan besar akan kami jelaskan di halaman ini.
+    </p>
+  </article>
+</Base>

@@ -1,0 +1,22 @@
+{
+  "name": "ppai-website",
+  "compatibility_date": "2026-09-01",
+  "pages_build_output_dir": "dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ppai-leads",
+      "database_id": "81d7f8b2-660b-461b-bd53-a1c8ae409ba3"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MAGNETS",
+      "bucket_name": "ppai-magnets",
+      "jurisdiction": "eu"
+    }
+  ],
+  "vars": {
+    "CONSENT_VERSION": "v1.0-2026-09"
+  }
+}

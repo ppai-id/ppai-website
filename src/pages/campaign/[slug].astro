@@ -1,0 +1,112 @@
+---
+import campaigns from "../../data/campaigns.json";
+
+export async function getStaticPaths() {
+  return campaigns
+    .filter((c: any) => c.active === true && c.slug !== "TEMPLATE")
+    .map((c: any) => ({ params: { slug: c.slug }, props: { camp: c } }));
+}
+
+const { camp } = Astro.props;
+// guardrail #3: dm_promise vs h1 — sengaja dicetak untuk review manual publish
+const dmWords = camp.dm_promise.toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
+const h1Words = camp.h1.toLowerCase().split(/\s+/).filter((w: string) => w.length > 3);
+const overlap = dmWords.filter((w: string) => h1Words.includes(w)).length / Math.max(1, dmWords.length);
+if (overlap < 0.4) {
+  throw new Error(`[GUARDRAIL] Campaign '${camp.slug}': h1 overlap dgn dm_promise cuma ${(overlap * 100).toFixed(0)}% (<40%). Perbaiki h1 atau dm_promise di src/data/campaigns.json`);
+}
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{camp.h1}</title>
+    <meta name="description" content={camp.subhead} />
+    <meta name="robots" content="noindex" />
+    <style>
+      /* standalone minimal — brand warm, mobile-first, <10KB */
+      :root { --paper:#FAF8F3; --ink:#1E1B16; --ember:#D2603C; --muted:#6B655B; }
+      * { box-sizing:border-box; margin:0 }
+      body { font-family:system-ui,-apple-system,'Plus Jakarta Sans',sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; max-width:34rem; margin:0 auto; padding:1.5rem 1.25rem 4rem }
+      h1 { font-size:1.75rem; line-height:1.25; letter-spacing:-.02em }
+      .sub { color:var(--muted); margin:.75rem 0 1.5rem; font-size:1.05rem }
+      form { display:flex; flex-direction:column; gap:.75rem; margin:1.25rem 0 }
+      input[type=email] { padding:.9rem 1rem; font-size:1.05rem; border:1.5px solid #D8D2C4; border-radius:.6rem; background:#fff }
+      button { padding:1rem; font-size:1.05rem; font-weight:600; background:var(--ember); color:#fff; border:0; border-radius:.6rem; cursor:pointer }
+      button:disabled { opacity:.6 }
+      .hp { position:absolute; left:-9999px } /* honeypot */
+      .trust { font-size:.8rem; color:var(--muted) }
+      .bullets { margin:2rem 0 0; padding:0; list-style:none }
+      .bullets li { padding:.4rem 0 .4rem 1.6rem; position:relative }
+      .bullets li::before { content:"→"; position:absolute; left:0; color:var(--ember) }
+      .proof { margin-top:1.5rem; padding:1rem 1.1rem; background:#fff; border-radius:.6rem; font-size:.92rem; color:var(--muted) }
+      .msg { margin:.75rem 0; font-weight:600; display:none }
+      .msg.err { color:#B3261E; display:block }
+      .msg.ok { color:#1B6E4A; display:block }
+      .cf-turnstile { margin:.25rem 0 }
+    </style>
+  </head>
+  <body>
+    <h1>{camp.h1}</h1>
+    <p class="sub">{camp.subhead}</p>
+
+    <form id="sub">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label for="email">Email kamu</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="nama@email.com" />
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+      <button type="submit">{camp.cta}</button>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="trust">Dengan submit, kamu setuju menerima "{camp.magnet_name}" + email lanjutan sesekali. Unsubscribe 1 klik kapan saja. <a href="/privacy/">Kebijakan privasi</a>.</p>
+    </form>
+
+    <ul class="bullets">
+      {camp.bullets.map((b: string) => <li>{b}</li>)}
+    </ul>
+
+    {camp.proof && <div class="proof">“{camp.proof}”</div>}
+    {camp.blog_link && <p style="margin-top:2rem"><a href={camp.blog_link}>Baca lebih dalam di blog →</a></p>}
+
+    <!-- Turnstile tanpa SRI: script dirotasi/di-update Cloudflare sendiri; integrity hash akan break challenge widget (pola resmi dari docs Turnstile) -->
+    {turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async></script>}
+    <script>
+      const form = document.getElementById("sub") as HTMLFormElement;
+      const msg = document.getElementById("msg")!;
+      const btn = form.querySelector("button")!;
+      fetch("/api/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: location.pathname.split("/")[2], event: "view" }), keepalive: true }).catch(() => {});
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        const fd = new FormData(form);
+        fd.set("slug", location.pathname.split("/")[2]);
+        try {
+          const r = await fetch("/api/subscribe", { method: "POST", body: fd });
+          const d = await r.json();
+          const p = document.createElement("p");
+          if (d.ok) {
+            msg.className = "msg ok";
+            msg.textContent = d.email_sent
+              ? "Cek inbox — filenya sudah dikirim. (Kalau tidak ada, cek folder promo/spam.)"
+              : "Tersimpan. Email konfirmasi menyusul.";
+            fetch("/api/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slug: fd.get("slug"), event: "submit" }), keepalive: true }).catch(() => {});
+          } else {
+            msg.className = "msg err";
+            msg.textContent = {
+              email_invalid: "Kami butuh email yang valid untuk mengirim filenya.",
+              rate_limited: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi ya.",
+              captcha_failed: "Verifikasi keamanan gagal. Refresh halaman lalu coba lagi.",
+            }[d.error] ?? "Ada kendala. Coba lagi sebentar lagi.";
+          }
+        } catch {
+          msg.className = "msg err";
+          msg.textContent = "Jaringan bermasalah. Coba lagi ya.";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "contoh-checklist-ai-umkm",
+    "title": "Checklist AI untuk UMKM",
+    "dm_promise": "Aku punya checklist AI untuk UMKM — mau?",
+    "h1": "Checklist AI untuk UMKM",
+    "subhead": "7 langkah praktis memulai AI di bisnis kecil tanpa tim IT — gratis.",
+    "cta": "Kirim Checklist ke Emailku",
+    "magnet_name": "Checklist AI UMKM (PDF)",
+    "magnet_url": "https://magnets.ppai.web.id/checklist-ai-umkm.pdf",
+    "welcome_subject": "Checklist AI UMKM kamu",
+    "bullets": [
+      "7 langkah urut: dari kenal AI sampai automasi pertama",
+      "Contoh nyata UMKM Indonesia per langkah",
+      "Format PDF 2 halaman — selesai dibaca 5 menit"
+    ],
+    "proof": null,
+    "blog_link": "/blog/",
+    "active": false
+  },
+  {
+    "campaign": "TEMPLATE — copy ini untuk campaign baru. active:true + isi mapping lengkap baru valid.",
+    "slug": "TEMPLATE",
+    "dm_promise": "VERBATIM kata yang di-DM-kan ke user (harus identik)",
+    "h1": "HARUS SAMA MAKNANYA dengan dm_promise",
+    "subhead": "1 kalimat benefit konkret + untuk siapa",
+    "cta": "Kirim [Nama Magnet] ke Emailku",
+    "magnet_name": "Nama file magnet",
+    "magnet_url": "https://magnets.ppai.web.id/{file}.pdf",
+    "welcome_subject": "Subject email welcome (mis. 'X kamu')",
+    "bullets": ["Isi magnet 1", "Isi magnet 2", "Isi magnet 3"],
+    "proof": "quote IG asli atau jumlah reader — jangan mengarang",
+    "blog_link": "/blog/",
+    "active": false
+  }
+]
