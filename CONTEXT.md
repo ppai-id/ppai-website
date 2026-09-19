@@ -17,13 +17,13 @@ Repos & produk terkait (JANGAN digabung):
 ## Brand
 - Nama: PPAI (all-caps). Legal/footer: Pijar Pintar AI.
 - IG: @pijarpintarai · Email: hello@ppai.web.id
-- Situs ini memakai tema gelap (Hallmark Aurora) — keputusan eksplisit Hanif 2026-08-31, menggantikan palet ember/sand lama untuk web. Produk lain (carousel IG) tetap pakai palet lama sampai brand system di-update.
+- Situs ini pakai tema TERANG sand+ember (struktur Hallmark editorial-warm, palet brand PPAI) — keputusan Hanif 2026-09-19, menggantikan Aurora dark. Carousel IG tetap palet sand+ember ini.
 
-## Design system (LOCKED — Hallmark Aurora)
-- Genre: atmospheric. Macrostructure: Bento Grid. Nav: N5 floating pill. Footer: Ft5 statement.
+## Design system (LOCKED — PPAI Sand/Ember)
+- Genre: editorial-warm. Macrostructure: Bento Grid. Nav: N5 floating pill. Footer: Ft5 statement.
 - Token: `src/styles/tokens.css` — SATU-SATUNYA sumber warna/font. Tidak ada warna inline.
-- Paper: oklch(11% 0.025 200) gelap-cyan; accent cyan oklch(72% 0.170 200); secondary teal oklch(64% 0.150 175).
-- Font: Geist (display), Sentient (body serif), Geist Mono (label/mono). 2+1 rule.
+- Paper: #FAF8F3 sand; accent ember #D2603C; secondary amber #DE9A33.
+- Font: Cormorant (display) + Plus Jakarta Sans (body/label). 2+1 rule.
 - Konten di kartu elevasi (paper-2/paper-3), bukan hairline-on-paper.
 - Motion: fade only, transform+opacity saja, prefers-reduced-motion wajib.
 - No invented metrics — angka/stats hanya jika real & terverifikasi. Placeholder "—" kalau belum ada.
